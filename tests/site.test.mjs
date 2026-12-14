@@ -108,8 +108,8 @@ test('private note form is available with a required message and valid destinati
 
 test('search engines get a clear identity, share images, and no thin pages', async()=>{
   const home=pages.get('index.html')();
-  assert.match(home,/<title>Chirag Aggarwal \| Backend Software Engineer, Mumbai<\/title>/);
-  assert.match(home,/<h1>Chirag<span class="sr-only"> Aggarwal, Backend Software Engineer<\/span>/);
+  assert.match(home,/<title>Chirag Aggarwal \| Software Engineer, Mumbai<\/title>/);
+  assert.match(home,/<h1>Chirag<span class="sr-only"> Aggarwal, Software Engineer<\/span>/);
   const data=JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
   const person=data['@graph'].find(node=>node['@type']==='Person');
   assert.equal(person.name,'Chirag Aggarwal');

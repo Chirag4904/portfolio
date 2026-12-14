@@ -13,7 +13,7 @@ const person={'@type':'Person','@id':`${site}/#person`,name:'Chirag Aggarwal',ur
 // Structured data for search engines. Escaping "<" keeps the JSON from closing the script tag.
 const jsonLd=data=>`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...data}).replace(/</g,'\\u003c')}</script>`;
 const shareImages={
- home:'Chirag Aggarwal, Backend Software Engineer, based in Mumbai, India',
+ home:'Chirag Aggarwal, Software Engineer, based in Mumbai, India',
  letzgo:'LetzGo: different starting points, a shared journey. A case study by Chirag Aggarwal',
  popin:'Popin: a whole city, just the relevant part. A case study by Chirag Aggarwal',
  'ez-allocate':'EZ-Allocate: a fair workload, a clearer picture. Field notes by Chirag Aggarwal',
@@ -40,8 +40,8 @@ const contact=`<section id="contact" class="contact section-pad"><div class="sec
 
 const homeData=jsonLd({'@graph':[
  {'@type':'WebSite','@id':`${site}/#website`,name:'Chirag Aggarwal',url:`${site}/`,inLanguage:'en'},
- {'@type':'ProfilePage','@id':`${site}/#profile`,url:`${site}/`,name:'Chirag Aggarwal | Backend Software Engineer, Mumbai',isPartOf:{'@id':`${site}/#website`},mainEntity:{'@id':`${site}/#person`}},
- {...person,jobTitle:'Software Engineer II',description:'Backend software engineer in Mumbai working across backend systems, full-stack products, infrastructure, and delivery automation.',image:`${site}/assets/og/home.jpg`,
+ {'@type':'ProfilePage','@id':`${site}/#profile`,url:`${site}/`,name:'Chirag Aggarwal | Software Engineer, Mumbai',isPartOf:{'@id':`${site}/#website`},mainEntity:{'@id':`${site}/#person`}},
+ {...person,jobTitle:'Software Engineer II',description:'Software engineer in Mumbai working across backend systems, full-stack products, infrastructure, and delivery automation.',image:`${site}/assets/og/home.jpg`,
   worksFor:{'@type':'Organization',name:'HERE Technologies'},
   alumniOf:{'@type':'CollegeOrUniversity',name:'Bennett University'},
   address:{'@type':'PostalAddress',addressLocality:'Mumbai',addressCountry:'IN'},
@@ -49,7 +49,7 @@ const homeData=jsonLd({'@graph':[
   sameAs:['https://github.com/Chirag4904','https://www.linkedin.com/in/chirag-aggarwal-bu']},
 ]});
 
-const home=()=>layout({title:'Chirag Aggarwal | Backend Software Engineer, Mumbai',head:homeData,description:'Software engineer building backend systems, full-stack products, and the paths that get them into the world. Step inside the work of Chirag Aggarwal.',body:`
+const home=()=>layout({title:'Chirag Aggarwal | Software Engineer, Mumbai',head:homeData,description:'Software engineer building backend systems, full-stack products, and the paths that get them into the world. Step inside the work of Chirag Aggarwal.',body:`
  ${personalOpening(circle)}
  ${personalJourney()}
  ${personalInterlude()}
