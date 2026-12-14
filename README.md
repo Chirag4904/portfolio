@@ -32,6 +32,7 @@ npm test
 - `src/match-demo.js` and `src/matching.js`: passenger placement, drag/keyboard handling, and the illustrative geometric ranking.
 - `src/sketch-audio.js`: temporarily disabled sketchbook audio, retained for later use.
 - `assets/`: résumé, favicon, and compressed versions of the supplied photos.
+- `assets/og/`: 1200×630 share images (`og:image`) for the homepage and each project story. `src/pages.mjs` also writes the Person, project, and breadcrumb structured data.
 
 All meaningful text and navigation are rendered into HTML. JavaScript progressively enhances the scenes. Native scrolling remains intact. Continuous loops pause offscreen, in hidden tabs, and when motion is disabled. System reduced-motion preferences take precedence over the saved motion setting. Keyboard focus pauses automatic stage changes while visitors inspect controls. The personal narrative uses native scrolling and optional chapter buttons. Paused motion, reduced motion, short screens, and no-JavaScript mode expose the whole narrative as ordinary readable content.
 

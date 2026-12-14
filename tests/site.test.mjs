@@ -105,3 +105,34 @@ test('private note form is available with a required message and valid destinati
   }
   assert.ok(pages.has('thank-you/index.html'));
 });
+
+test('search engines get a clear identity, share images, and no thin pages', async()=>{
+  const home=pages.get('index.html')();
+  assert.match(home,/<title>Chirag Aggarwal \| Software Engineer, Mumbai<\/title>/);
+  assert.match(home,/<h1>Chirag<span class="sr-only"> Aggarwal, Software Engineer<\/span>/);
+  const data=JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+  const person=data['@graph'].find(node=>node['@type']==='Person');
+  assert.equal(person.name,'Chirag Aggarwal');
+  assert.deepEqual(person.sameAs,['https://github.com/Chirag4904','https://www.linkedin.com/in/chirag-aggarwal-bu']);
+  for(const [path,image] of [['index.html','home'],['projects/letzgo/index.html','letzgo'],['projects/popin/index.html','popin'],['projects/ez-allocate/index.html','ez-allocate'],['resume/index.html','home']]) {
+    const html=pages.get(path)();
+    assert.ok(html.includes(`<meta property="og:image" content="https://chiragaggarwal.cloud/assets/og/${image}.jpg">`),path);
+    assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'),path);
+    assert.ok((await stat(resolve(outputRoot,`assets/og/${image}.jpg`))).isFile(),image);
+    assert.doesNotMatch(html,/name="robots"/,path);
+  }
+  for(const [path,name] of [['projects/letzgo/index.html','LetzGo'],['projects/popin/index.html','Popin'],['projects/ez-allocate/index.html','EZ-Allocate']]) {
+    const html=pages.get(path)();
+    assert.match(html,new RegExp(`<h1><span class="sr-only">${name}, `),path);
+    const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+    assert.deepEqual(graph.map(node=>node['@type']),['CreativeWork','BreadcrumbList'],path);
+  }
+  assert.doesNotMatch(pages.get('index.html')()+pages.get('projects/popin/index.html')(),/popin\.city/);
+  assert.match(pages.get('thank-you/index.html')(),/<meta name="robots" content="noindex">/);
+  const notFound=pages.get('404.html')();
+  assert.match(notFound,/<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(notFound,/rel="canonical"|og:url/);
+  const sitemap=await readFile(resolve(outputRoot,'sitemap.xml'),'utf8');
+  assert.doesNotMatch(sitemap,/thank-you/);
+  assert.equal((sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)||[]).length,(sitemap.match(/<loc>/g)||[]).length);
+});
