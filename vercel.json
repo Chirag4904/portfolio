@@ -34,6 +34,31 @@
       "source": "/assets/hackathon-group.png",
       "destination": "/assets/hackathon-teams.jpg",
       "permanent": true
+    },
+    {
+      "source": "/projects/letzgo",
+      "destination": "/projects/letzgo/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/popin",
+      "destination": "/projects/popin/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ez-allocate",
+      "destination": "/projects/ez-allocate/",
+      "permanent": true
+    },
+    {
+      "source": "/resume",
+      "destination": "/resume/",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/thank-you/",
+      "permanent": true
     }
   ]
 }
